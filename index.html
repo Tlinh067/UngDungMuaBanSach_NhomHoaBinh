@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookHub - Tinh Hoa Tri Thức</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="contact">
+                <a href="https://tlinh067.github.io/Port_Nhom-Hoa-Binh/" target="_blank">
+                    <i class="fa-solid fa-phone"></i> Hotline: 1900 1234
+                </a>
+            </div>
+            <div class="promo"><i class="fa-solid fa-truck"></i> Freeship đơn từ 250k - Mã: <span class="highlight">FREESHIP</span></div>
+            <div class="links">
+                <a href="https://tlinh067.github.io/Port_Nhom-Hoa-Binh/" target="_blank">Hỗ trợ</a>
+            </div>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo" onclick="loadHome()">
+                <i class="fa-solid fa-book-open"></i> <span>BookHub</span>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Tìm tên sách, tác giả (vd: Nguyễn Nhật Ánh)..." onkeypress="handleEnter(event)">
+                <button onclick="handleSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="header-actions">
+                <div class="action-item cart" onclick="openModal('cartModal')">
+                    <div class="icon-wrap">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="badge" id="cartCount">0</span>
+                    </div>
+                    <span>Giỏ hàng</span>
+                </div>
+                <div class="action-item login" onclick="openModal('loginModal')">
+                    <i class="fa-solid fa-user-circle"></i>
+                    <span>Tài khoản</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container nav-content">
+            <ul class="nav-links">
+                <li><a href="#" onclick="loadHome()"><i class="fa-solid fa-house"></i> Trang chủ</a></li>
+                <li><a href="#" onclick="filterCategory('bestseller')"><i class="fa-solid fa-fire"></i> Sách Bán Chạy</a></li>
+                <li><a href="#" onclick="filterCategory('new')"><i class="fa-solid fa-star"></i> Sách Mới</a></li>
+            </ul>
+            <a href="#" class="btn-sell-old" onclick="loadSellPage()"><i class="fa-solid fa-camera"></i> Đăng Bán Sách Cũ</a>
+        </div>
+    </nav>
+
+    <main class="container main-layout">
+        <aside class="sidebar">
+            <h3><i class="fa-solid fa-list"></i> Danh Mục</h3>
+            <ul class="category-list">
+                <li><a href="#" onclick="filterCategory('van-hoc')"><span>Văn học</span> <i class="fa-solid fa-chevron-right"></i></a></li>
+                <li><a href="#" onclick="filterCategory('tieu-thuyet')"><span>Tiểu thuyết</span> <i class="fa-solid fa-chevron-right"></i></a></li>
+                <li><a href="#" onclick="filterCategory('kinh-te')"><span>Kinh tế</span> <i class="fa-solid fa-chevron-right"></i></a></li>
+                <li><a href="#" onclick="filterCategory('ky-nang')"><span>Kỹ năng sống</span> <i class="fa-solid fa-chevron-right"></i></a></li>
+                <li><a href="#" onclick="filterCategory('thieu-nhi')"><span>Truyện thiếu nhi</span> <i class="fa-solid fa-chevron-right"></i></a></li>
+                <li><a href="#" onclick="filterCategory('lich-su')"><span>Lịch sử</span> <i class="fa-solid fa-chevron-right"></i></a></li>
+                <li><a href="#" onclick="filterCategory('khoa-hoc')"><span>Khoa học</span> <i class="fa-solid fa-chevron-right"></i></a></li>
+                <li><a href="#" onclick="filterCategory('nghe-thuat')"><span>Nghệ thuật</span> <i class="fa-solid fa-chevron-right"></i></a></li>
+            </ul>
+        </aside>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <span onclick="loadHome()" style="cursor:pointer">Trang chủ</span> 
+                <i class="fa-solid fa-chevron-right"></i> 
+                <span class="active" id="currentCategoryName">Tất cả sản phẩm</span>
+            </div>
+
+            <div id="homeView">
+                <div class="slider-container" id="mainBanner">
+                    <div class="slide active fade">
+                        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1200&auto=format&fit=crop" alt="Library">
+                        <div class="banner-overlay">
+                            <span class="tag">BỘ SƯU TẬP 2025</span>
+                            <h1>Tri Thức Là <br> Sức Mạnh</h1>
+                            <p>Khám phá kho tàng tri thức vô tận với ưu đãi lên đến 40%.</p>
+                        </div>
+                    </div>
+                    <div class="slide fade">
+                        <img src="https://bloghoctap.com/wp-content/uploads/2020/04/books-on-wooden-shelves-inside-library-2908984.jpg" alt="Cozy Reading">
+                        <div class="banner-overlay">
+                            <span class="tag" style="background:#d97706">MÙA HÈ RỰC RỠ</span>
+                            <h1>Thư Giãn Bên <br> Trang Sách</h1>
+                            <p>Những tựa sách nhẹ nhàng cho kỳ nghỉ của bạn.</p>
+                        </div>
+                    </div>
+                    <div class="slide fade">
+                        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=1200&auto=format&fit=crop" alt="Classic Books">
+                        <div class="banner-overlay">
+                            <span class="tag" style="background:#059669">KINH ĐIỂN</span>
+                            <h1>Văn Học <br> Thế Giới</h1>
+                            <p>Những tác phẩm sống mãi với thời gian.</p>
+                        </div>
+                    </div>
+                    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+                    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+                </div>
+
+                <div class="section-header">
+                    <div class="title-wrap">
+                        <i class="fa-solid fa-star icon-star"></i>
+                        <h2 id="sectionTitle">Khuyến Nghị Nổi Bật</h2>
+                    </div>
+                </div>
+
+                <div class="product-grid" id="productGrid"></div>
+            </div>
+
+            <div id="sellView" style="display: none;">
+                <div class="sell-container">
+                    <h2><i class="fa-solid fa-upload"></i> Đăng Bán Sách Cũ</h2>
+                    <p class="sub-text">Chia sẻ tri thức, nhận lại giá trị. Điền thông tin sách bạn muốn bán.</p>
+                    <form class="sell-form" onsubmit="event.preventDefault(); showToast('Đăng tin thành công!'); loadHome();">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Tên sách</label>
+                                <input type="text" placeholder="Ví dụ: Đắc Nhân Tâm" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Tác giả</label>
+                                <input type="text" placeholder="Ví dụ: Dale Carnegie" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Thể loại</label>
+                                <select><option>Văn học</option><option>Kinh tế</option><option>Truyện tranh</option></select>
+                            </div>
+                            <div class="input-group">
+                                <label>Giá bán (VNĐ)</label>
+                                <input type="number" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Hình ảnh sách</label>
+                            <div class="file-upload">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span>Tải ảnh bìa sách</span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-submit-sell">Đăng Tin Ngay</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <div class="footer-logo"><i class="fa-solid fa-book-open"></i> BookHub</div>
+                <p class="footer-desc">BookHub - Nơi lan tỏa tri thức và đam mê đọc sách.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Về Chúng Tôi</h4>
+                <ul>
+                    <li><a href="https://tlinh067.github.io/Port_Nhom-Hoa-Binh/" target="_blank">Giới thiệu</a></li>
+                    <li><a href="#">Điều khoản sử dụng</a></li>
+                    <li><a href="#">Chính sách bảo mật</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Hỗ Trợ</h4>
+                <ul>
+                    <li><a href="#" onclick="event.preventDefault(); openModal('cartModal')">Mua hàng</a></li>
+                    <li><a href="#">Chính sách đổi trả</a></li>
+                    <li><a href="https://tlinh067.github.io/Port_Nhom-Hoa-Binh/" target="_blank">Liên hệ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col subscribe-col">
+                <h4>Đăng Ký</h4>
+                <p>Nhận thông tin ưu đãi mới nhất.</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Email...">
+                    <button type="button">Gửi</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 BookHub Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-content">
+            <span class="close" onclick="closeModal('cartModal')">&times;</span>
+            <h2><i class="fa-solid fa-cart-shopping"></i> Giỏ Hàng</h2>
+            <div class="modal-body" id="cartBody"></div>
+            <div class="cart-footer" id="cartFooter" style="display:none;">
+                <div class="total-price">Tổng cộng: <span id="cartTotal">0đ</span></div>
+                <button class="btn-checkout" onclick="openCheckoutModal()">Thanh Toán</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content login-form">
+            <span class="close" onclick="closeModal('checkoutModal')">&times;</span>
+            <h2><i class="fa-solid fa-credit-card"></i> Thanh Toán</h2>
+            <p style="margin-bottom:20px; text-align:center; color:#666;">Nhập thông tin giao hàng</p>
+            <div class="input-group"><input type="text" id="checkoutName" placeholder="Họ và tên" class="full-width"></div>
+            <div class="input-group"><input type="text" id="checkoutPhone" placeholder="Số điện thoại" class="full-width"></div>
+            <div class="input-group"><input type="text" id="checkoutAddress" placeholder="Địa chỉ nhận hàng" class="full-width"></div>
+            <div style="margin-top: 10px; border-top: 1px dashed #ddd; padding-top: 15px;">
+                <p style="display:flex; justify-content:space-between; font-weight:bold;">
+                    <span>Tổng thanh toán:</span>
+                    <span id="checkoutTotal" style="color:#dc2626;">0đ</span>
+                </p>
+            </div>
+            <button class="btn-primary full-width" style="margin-top:20px;" onclick="processCheckout()">Xác Nhận Đặt Hàng</button>
+        </div>
+    </div>
+    
+    <div id="loginModal" class="modal">
+        <div class="modal-content login-form">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Đăng Nhập</h2>
+            <input type="text" placeholder="Email..." class="full-width">
+            <input type="password" placeholder="Mật khẩu..." class="full-width">
+            <button class="btn-primary full-width" onclick="showToast('Đăng nhập thành công!'); closeModal('loginModal')">Đăng Nhập</button>
+            <div class="modal-links">
+                <a href="#" onclick="switchToForgot()">Quên mật khẩu?</a>
+                <a href="#" onclick="switchToRegister()">Chưa có tài khoản? <strong>Đăng ký ngay</strong></a>
+            </div>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content login-form">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Đăng Ký</h2>
+            <input type="text" placeholder="Họ tên..." class="full-width">
+            <input type="text" placeholder="Email..." class="full-width">
+            <input type="password" placeholder="Mật khẩu..." class="full-width">
+            <button class="btn-primary full-width" onclick="showToast('Đăng ký thành công!'); switchToLogin()">Đăng Ký</button>
+            <div class="modal-links">
+                <a href="#" onclick="switchToLogin()">Đã có tài khoản? <strong>Đăng nhập</strong></a>
+            </div>
+        </div>
+    </div>
+
+    <div id="forgotModal" class="modal">
+        <div class="modal-content login-form">
+            <span class="close" onclick="closeModal('forgotModal')">&times;</span>
+            <h2>Quên Mật Khẩu</h2>
+            <input type="text" placeholder="Email..." class="full-width">
+            <button class="btn-primary full-width" onclick="showToast('Đã gửi email khôi phục!'); switchToLogin()">Gửi Yêu Cầu</button>
+            <div class="modal-links">
+                <a href="#" onclick="switchToLogin()">Quay lại Đăng nhập</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
